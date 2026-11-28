@@ -411,6 +411,7 @@ import LieLean.Algebra.QuantumGroup.CartanDatum
 import LieLean.Algebra.QuantumGroup.CategoryOInt
 import LieLean.Algebra.QuantumGroup.CategoryOIntTensor
 import LieLean.Algebra.QuantumGroup.ChangeOfRings.Basic
+import LieLean.Algebra.QuantumGroup.ChangeOfRings.HighestWeightClassical
 import LieLean.Algebra.QuantumGroup.ChangeOfRings.QuasiClassical
 import LieLean.Algebra.QuantumGroup.Character
 import LieLean.Algebra.QuantumGroup.CompleteReducibility

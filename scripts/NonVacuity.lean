@@ -382,4 +382,23 @@ example (Λ₁ Λ₂ : (Unit → ℤ) × (Unit → ℤ) →+ ℤ) :
   IrreducibleModule.braidingEquiv_tmul_hwv hR1 Λ₁ Λ₂
     (IrreducibleModule.hwv_mem_depthSpace_zero Λ₁)
 
+/-! ### The classical limit `ℚ ⊗_{𝒜} V_𝒜(λ)` at `v ↦ 1` -/
+
+/-- The contravariant form on `ℚ ⊗_{𝒜, v ↦ 1} V_𝒜(λ)` is nondegenerate, for `λ = 0` on the
+extended root datum of `sl₂`. -/
+example : letI := (LaurentPolynomial.eval₂ (Int.castRingHom ℚ) 1).toAlgebra
+    (classicalForm hR1 (⟨0, fun _ ↦ le_rfl⟩ : GrandLoop.Dom R1) ℚ).Nondegenerate :=
+  letI := (LaurentPolynomial.eval₂ (Int.castRingHom ℚ) 1).toAlgebra
+  classicalForm_nondegenerate hR1 _ (by
+    rw [RingHom.algebraMap_toAlgebra, LaurentPolynomial.eval₂_T]; simp)
+
+/-- `(Eᵢ^{(n)} x, y) = (x, Fᵢ^{(n)} y)` on `ℚ ⊗_{𝒜, v ↦ 1} V_𝒜(λ)`. -/
+example (n : ℕ) : letI := (LaurentPolynomial.eval₂ (Int.castRingHom ℚ) 1).toAlgebra
+    ∀ x y, classicalForm hR1 (⟨0, fun _ ↦ le_rfl⟩ : GrandLoop.Dom R1) ℚ
+      (classicalE hR1 _ ℚ () n x) y =
+      classicalForm hR1 _ ℚ x (classicalF _ ℚ () n y) :=
+  letI := (LaurentPolynomial.eval₂ (Int.castRingHom ℚ) 1).toAlgebra
+  classicalForm_E_left hR1 _ (by
+    rw [RingHom.algebraMap_toAlgebra, LaurentPolynomial.eval₂_T]; simp) () n
+
 end NonVacuity
