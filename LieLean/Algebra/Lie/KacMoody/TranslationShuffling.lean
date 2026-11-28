@@ -67,14 +67,6 @@ local notation "𝔤" => KacMoodyAlgebra P
 local notation "𝓤" => UniversalEnvelopingAlgebra K P.KacMoodyAlgebra
 local notation "𝓩" => Subalgebra.center K 𝓤
 
-/-- A translated module lies in its target block. -/
-theorem centralBlock_centralTranslation_eq_top (χ₁ χ₂ : 𝓩 →ₐ[K] K) :
-    centralBlock P (centralTranslation P L χ₁ χ₂ M) χ₂ = ⊤ := by
-  rw [eq_top_iff]
-  rintro v -
-  exact mem_centralBlock_of_injective P (centralTranslation P L χ₁ χ₂ M).incl
-    Subtype.val_injective χ₂ v.property
-
 variable [FiniteDimensional K L] [CharZero K] [IsAlgClosed K]
 
 /-- **Naturality of the translation adjunction** in the first variable:
