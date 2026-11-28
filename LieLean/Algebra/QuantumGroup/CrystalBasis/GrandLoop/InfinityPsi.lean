@@ -497,7 +497,7 @@ theorem rmulF_tensor_congr' [IsFormallyReal (A ⧸ Ideal.span {ϖ})] (i : I) (m 
 
 include hR in
 /-- The tensor embedding maps `ϖ L(μ + λ)` into `ϖ (L(μ) ⊗ L(λ))`. -/
-theorem tensorEmb_mem_smul_LL (μ Λl : Dom R) {x : IrreducibleModule R v (μ + Λl).1}
+theorem tensorEmb_smul_lat_mem_smul_LL (μ Λl : Dom R) {x : IrreducibleModule R v (μ + Λl).1}
     (hx : x ∈ ϖ • lat hvt hR A (μ + Λl)) :
     tensorEmb hvt hR μ.2 Λl.2 x ∈ ϖ • LL hvt hR A μ Λl := by
   have hall := allProp (hvt := hvt) (hR := hR) hinj hϖ hϖv hk hfund
@@ -618,7 +618,7 @@ theorem kE_rmulF [IsFormallyReal (A ⧸ Ideal.span {ϖ})] (i : I) {m : ℕ} {ν 
   -- `T(ẽ b) ≡ ẽ(zₘ ⊗ y)`
   have hTlat : ∀ x, x ∈ ϖ • lat hvt hR A (μ + Λl) →
       tensorEmb hvt hR μ.2 Λl.2 x ∈ ϖ • LL hvt hR A μ Λl := fun x hx ↦
-    tensorEmb_mem_smul_LL (hR := hR) hinj hϖ hϖv hk hfund μ Λl hx
+    tensorEmb_smul_lat_mem_smul_LL (hR := hR) hinj hϖ hϖv hk hfund μ Λl hx
   have hcmp0 : ∀ c ≤ M, ∀ y' ∈ lat hvt hR A Λl, y' ∉ ϖ • lat hvt hR A Λl →
       TensorModule.mk _ _ (z c ⊗ₜ[k] y') ∉ ϖ • LL hvt hR A μ Λl := by
     intro c hc y' hy' hy'0 h
