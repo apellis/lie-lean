@@ -3274,6 +3274,12 @@ at `ε` (`ChangeOfRings/QuasiClassical.lean`: `quasiClassicalEquiv`,
 `quasiClassicalHom_eq_zero_iff`); no-odd-cycles assumption not needed. Proof (our argument): the
 canonical basis grades `_F f`, and a dimension count against quantum Gabber–Kac, with the
 sign twist `finrank_serreSpan_of_sq_eq_one` (`GabberKac/SerreSpanSign.lean`).
+Classical limit of `V_𝒜(λ)` (input for Losev–Webster arXiv:1303.1336v3 §3.2, TPC2): for a field
+`k` of characteristic zero with `v ↦ 1`, the contravariant form of `V(λ)` restricts to `V_𝒜(λ)`
+and its base change to `k ⊗_𝒜 V_𝒜(λ)` is symmetric, contravariant for all divided powers,
+weight-orthogonal and nondegenerate (`ChangeOfRings/HighestWeightClassical.lean`:
+`classicalForm`, `classicalForm_E_left`, `classicalForm_F_left`, `classicalForm_nondegenerate`;
+our argument, by a rank count of Shapovalov matrices against `shapovalovRank_qCoeff`).
 [Lus] 2.2.4: the Cartan datum `(I, ∘)`, `i ∘ j = lᵢ lⱼ (i · j)` with `lᵢ` least such that
 `l ∣ lᵢ dᵢ` (`Frobenius/CartanDatum.lean`: `LusztigCartanDatum.frobOrder`, `frobOrder_dvd_iff`,
 `frobenius`, `frobenius_d`, `frobOrder_mul_cartanMatrix_frobenius`).
