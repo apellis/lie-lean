@@ -16,8 +16,10 @@ conjugate to `e`. In the grading by `h + a`, the perturbation has `h`-weight `2 
 the classical argument applies: `[e, -]` maps `h`-weight `s` onto `h`-weight `s + 2` for `s ≥ 0`
 (`IsSl2Triple.exists_pow_toEnd_e_eq`), so the lowest perturbing term is `[e, Y]` with `Y` of
 degree `s`, and conjugating by `1 + Y` pushes the perturbation into degree `≥ s + 1`.
-(cf. the statement that `e + 𝔤_{≥ 3}` lies in the orbit of `e` under the unipotent group of
-`𝔤_{≥ 1}` for an `𝔰𝔩₂`-triple in a Lie algebra `𝔤` graded by `ad h`, due to Kostant.)
+This is the familiar argument showing that, for an `𝔰𝔩₂`-triple in a Lie algebra graded by
+`ad h`, adding terms of `ad h`-weight `≥ 3` to `e` does not change its orbit; we know no reference
+for the present form (an endomorphism algebra graded by an auxiliary `a`), and the proof here is
+our own.
 
 In particular `E` and `e` have the same Jordan type, which by `Sl2Raising.lean` is determined by
 the weight multiplicities of `h`.
@@ -31,7 +33,13 @@ the weight multiplicities of `h`.
 
 * `Module.End.mul_mem_adFiltration`: the filtration is multiplicative.
 * `Module.End.exists_adFiltration_eq_bot`: it is finite.
-* `IsSl2Triple.exists_conj_eq_toEnd_e`: `E` is conjugate to `e`.
+* `IsSl2Triple.exists_conj_eq_toEnd_e`: `E` is conjugate to `e`, by some `g` commuting with
+  `h + a` and with `g - 1` of degree `≥ 1`.
+
+## References
+
+* [Hum] J. E. Humphreys, *Introduction to Lie algebras and representation theory*, GTM 9, §7.2
+  (the input `IsSl2Triple.exists_pow_toEnd_e_eq`).
 -/
 
 open LieModule Module
@@ -203,7 +211,8 @@ include t
 /-- Let `a` commute with the action of an `𝔰𝔩₂`-triple `(h, e, f)` on a finite-dimensional
 `V` over a field of characteristic zero, and let `E ∈ End V` satisfy `[h + a, E] = 2E`, with
 `E - e` in `adFiltration a 1` (a sum of terms `X` with `[a, X] = -s X`, `s ≥ 1`). Then `E` is
-conjugate to `e`: there are mutually inverse `g, g'` with `g E g' = e`.
+conjugate to `e`: there are mutually inverse `g, g'` with `g E g' = e`, where `g` commutes with
+`h + a` and `g - 1` lies in `adFiltration a 1`.
 
 Proof: by descending induction on `j` with `E - e ∈ adFiltration a j`. Write
 `E - e = c + R` with `[a, c] = -j c` and `R` of degree `> j`; then `[h + a, c] = 2c`
@@ -214,7 +223,8 @@ and leaves `E - e` in degree `> j`. The filtration is finite (`exists_adFiltrati
 theorem exists_conj_eq_toEnd_e {a : Module.End K V} (ha : ∀ x : L, Commute a (toEnd K L V x))
     {E : Module.End K V} (hE : E - toEnd K L V e ∈ adFiltration a 1)
     (hEw : (toEnd K L V h + a) * E - E * (toEnd K L V h + a) = (2 : K) • E) :
-    ∃ g g' : Module.End K V, g * g' = 1 ∧ g' * g = 1 ∧ g * E * g' = toEnd K L V e := by
+    ∃ g g' : Module.End K V, g * g' = 1 ∧ g' * g = 1 ∧ g * E * g' = toEnd K L V e ∧
+      Commute (toEnd K L V h + a) g ∧ g - 1 ∈ adFiltration a 1 := by
   set e₀ := toEnd K L V e
   set H := toEnd K L V h
   set P := H + a
@@ -234,7 +244,8 @@ theorem exists_conj_eq_toEnd_e {a : Module.End K V} (ha : ∀ x : L, Commute a (
   -- descending induction on `j`, measured by `B - j`
   suffices key : ∀ n j : ℕ, 1 ≤ j → B ≤ j + n → ∀ E : Module.End K V,
       E - e₀ ∈ adFiltration a j → P * E - E * P - (2 : K) • E = 0 →
-      ∃ g g' : Module.End K V, g * g' = 1 ∧ g' * g = 1 ∧ g * E * g' = e₀ from
+      ∃ g g' : Module.End K V, g * g' = 1 ∧ g' * g = 1 ∧ g * E * g' = e₀ ∧
+        Commute P g ∧ g - 1 ∈ adFiltration a 1 from
     key B 1 le_rfl (by omega) E hE (by rw [hEw, sub_self])
   intro n
   induction n with
@@ -242,7 +253,8 @@ theorem exists_conj_eq_toEnd_e {a : Module.End K V} (ha : ∀ x : L, Commute a (
     intro j _ hjB E hE _
     have hbot : adFiltration a j = ⊥ := le_bot_iff.mp (hB ▸ adFiltration_antitone (by omega))
     rw [hbot, Submodule.mem_bot, sub_eq_zero] at hE
-    exact ⟨1, 1, one_mul 1, one_mul 1, by rw [hE, one_mul, mul_one]⟩
+    exact ⟨1, 1, one_mul 1, one_mul 1, by rw [hE, one_mul, mul_one], Commute.one_right P,
+      by rw [sub_self]; exact zero_mem _⟩
   | succ n ih =>
   intro j hj hjB E hE hEw
   -- the lowest term `c`
@@ -342,11 +354,18 @@ theorem exists_conj_eq_toEnd_e {a : Module.End K V} (ha : ∀ x : L, Commute a (
         g * (P * E - E * P - (2 : K) • E) * g' := by
       simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc]
     rw [e1, e2, e3, hEw, mul_zero, zero_mul]
-  obtain ⟨k, k', hkk', hk'k, hk⟩ := ih (j + 1) (by omega) (by omega) (g * E * g') hE'fil hE'w
-  refine ⟨k * g, g' * k', ?_, ?_, ?_⟩
+  obtain ⟨k, k', hkk', hk'k, hk, hkP, hk1⟩ :=
+    ih (j + 1) (by omega) (by omega) (g * E * g') hE'fil hE'w
+  have hgfil : g ∈ adFiltration a 0 := add_mem
+    (adDegree_le_adFiltration le_rfl (one_mem_adDegree_zero (a := a)))
+    (adFiltration_antitone (Nat.zero_le j) hYfil)
+  refine ⟨k * g, g' * k', ?_, ?_, ?_, hkP.mul_right hgP, ?_⟩
   · rw [show k * g * (g' * k') = k * (g * g') * k' by noncomm_ring, hgg', mul_one, hkk']
   · rw [show g' * k' * (k * g) = g' * (k' * k) * g by noncomm_ring, hk'k, mul_one, hg'g]
   · rw [show k * g * E * (g' * k') = k * (g * E * g') * k' by noncomm_ring, hk]
+  · rw [show k * g - 1 = (k - 1) * g + Y by rw [hg]; noncomm_ring]
+    exact add_mem (by simpa using mul_mem_adFiltration hk1 hgfil)
+      (adFiltration_antitone hj hYfil)
 
 
 end IsSl2Triple

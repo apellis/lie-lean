@@ -366,7 +366,7 @@ through primitive vectors); the raising operator on weight spaces
 (`exists_pow_toEnd_e_eq`) and is injective on `M_w` for `w + k ≤ 0`
 (`eq_zero_of_pow_toEnd_e_eq_zero`), `dim M_{-n} = dim M_n` (`finrank_eigenspace_neg`), so the
 Jordan type of `e` is determined by the weight multiplicities; perturbations
-(`LieLean/Algebra/Lie/Sl2Conjugacy.lean`, cf. Kostant): if `a` commutes with the action and
+(`LieLean/Algebra/Lie/Sl2Conjugacy.lean`): if `a` commutes with the action and
 `E - e` has `[a, -]`-degree `≥ 1` with `[h + a, E] = 2E`, then `E` is conjugate to `e`
 (`exists_conj_eq_toEnd_e`).
 
