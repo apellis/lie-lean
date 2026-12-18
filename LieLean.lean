@@ -313,6 +313,8 @@ import LieLean.Algebra.Lie.ProjectiveGenerator
 import LieLean.Algebra.Lie.Quotient
 import LieLean.Algebra.Lie.RelativeExt
 import LieLean.Algebra.Lie.Sl2
+import LieLean.Algebra.Lie.Sl2Conjugacy
+import LieLean.Algebra.Lie.Sl2Raising
 import LieLean.Algebra.Lie.Subalgebra
 import LieLean.Algebra.Lie.UniversalEnveloping.Domain
 import LieLean.Algebra.Lie.UniversalEnveloping.Commutator

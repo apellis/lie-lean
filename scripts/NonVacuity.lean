@@ -401,4 +401,57 @@ example (n : ℕ) : letI := (LaurentPolynomial.eval₂ (Int.castRingHom ℚ) 1).
   classicalForm_E_left hR1 _ (by
     rw [RingHom.algebraMap_toAlgebra, LaurentPolynomial.eval₂_T]; simp) () n
 
+/-! ### `𝔰𝔩₂`: raising operator and its perturbations -/
+
+section Sl2
+
+open LieModule
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+/-- The standard `𝔰𝔩₂`-triple acting on `ℚ²`. -/
+abbrev sl2H : Module.End ℚ (Fin 2 → ℚ) := Matrix.toLin' !![1, 0; 0, -1]
+abbrev sl2E : Module.End ℚ (Fin 2 → ℚ) := Matrix.toLin' !![0, 1; 0, 0]
+abbrev sl2F : Module.End ℚ (Fin 2 → ℚ) := Matrix.toLin' !![0, 0; 1, 0]
+
+theorem sl2Triple : IsSl2Triple sl2H sl2E sl2F where
+  h_ne_zero := by
+    intro h
+    have := congrArg (fun T : Module.End ℚ (Fin 2 → ℚ) ↦ T (Pi.single 0 1) 0) h
+    simp at this
+  lie_e_f := by
+    rw [Ring.lie_def]
+    simp only [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, ← map_sub]
+    congr 1
+    ext i j; fin_cases i <;> fin_cases j <;> norm_num
+  lie_h_e_nsmul := by
+    rw [Ring.lie_def]
+    simp only [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, ← map_sub, ← map_nsmul]
+    congr 1
+    ext i j; fin_cases i <;> fin_cases j <;> norm_num
+  lie_h_f_nsmul := by
+    rw [Ring.lie_def]
+    simp only [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, ← map_sub, ← map_nsmul, ← map_neg]
+    congr 1
+    ext i j; fin_cases i <;> fin_cases j <;> norm_num
+
+example : ∃ x : Fin 2 → ℚ, ⁅sl2H, x⁆ = (((1 : ℤ) : ℚ) - 2 * ((1 : ℕ) : ℚ)) • x ∧
+    (toEnd ℚ (Module.End ℚ (Fin 2 → ℚ)) (Fin 2 → ℚ) sl2E ^ 1) x = Pi.single 0 1 :=
+  sl2Triple.exists_pow_toEnd_e_eq (u := 1) (k := 1) le_rfl (by
+    rw [Module.End.lie_apply]; ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct])
+
+example : ∃ g g' : Module.End ℚ (Fin 2 → ℚ), g * g' = 1 ∧ g' * g = 1 ∧
+    g * sl2E * g' = toEnd ℚ (Module.End ℚ (Fin 2 → ℚ)) (Fin 2 → ℚ) sl2E := by
+  obtain ⟨g, g', h1, h2, h3, -⟩ :=
+    sl2Triple.exists_conj_eq_toEnd_e (a := 0)
+      (E := toEnd ℚ (Module.End ℚ (Fin 2 → ℚ)) (Fin 2 → ℚ) sl2E) (fun _ ↦ Commute.zero_left _) (by simp) (by
+      have := sl2Triple.lie_h_e_smul ℚ
+      rw [Ring.lie_def] at this
+      change (sl2H + 0) * sl2E - sl2E * (sl2H + 0) = (2 : ℚ) • sl2E
+      rw [add_zero]
+      exact this)
+  exact ⟨g, g', h1, h2, h3⟩
+
+end Sl2
+
 end NonVacuity

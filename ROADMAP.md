@@ -360,7 +360,15 @@ deduced from target 3): `exists_isInternal_irreducibleModule_of_finiteDimensiona
 finite-dimensional iff `Λ` is dominant integral); generic sl₂ facts
 (`LieLean/Algebra/Lie/Sl2.lean`): `IsSl2Triple.isNilpotent_toEnd_e/f`,
 `iSup_eigenspace_toEnd_h_eq_top` (`h` diagonalizable with integer eigenvalues on
-finite-dimensional modules, any char-0 field).
+finite-dimensional modules, any char-0 field), `iSup_primitiveSpan_eq_top` (spanned by `f`-strings
+through primitive vectors); the raising operator on weight spaces
+(`LieLean/Algebra/Lie/Sl2Raising.lean`, [Hum] §7.2): `eᵏ` maps `M_{u-2k}` onto `M_u` for `k ≤ u`
+(`exists_pow_toEnd_e_eq`) and is injective on `M_w` for `w + k ≤ 0`
+(`eq_zero_of_pow_toEnd_e_eq_zero`), `dim M_{-n} = dim M_n` (`finrank_eigenspace_neg`), so the
+Jordan type of `e` is determined by the weight multiplicities; perturbations
+(`LieLean/Algebra/Lie/Sl2Conjugacy.lean`): if `a` commutes with the action and
+`E - e` has `[a, -]`-degree `≥ 1` with `[h + a, E] = 2E`, then `E` is conjugate to `e`
+(`exists_conj_eq_toEnd_e`).
 
 For a Cartan matrix of finite type: `𝔤(A)` is finite-dimensional semisimple and agrees with
 Mathlib's Geck construction and `Matrix.ToLieAlgebra` (Serre's theorem, [Hum] §18); Weyl's complete
