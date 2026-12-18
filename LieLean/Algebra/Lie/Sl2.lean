@@ -33,6 +33,7 @@ us; it is a variant of the usual Casimir-operator proof of complete reducibility
   (also relative to a stable subspace).
 * `IsSl2Triple.mem_primitiveSpan`: vectors in the generalized `m(m + 2)`-eigenspace of `Ω` lie in
   `∑ⱼ fʲ (ker e ∩ ker (h - m))`.
+* `IsSl2Triple.iSup_primitiveSpan_eq_top`: `M = ∑_{m ∈ ℕ} ∑ⱼ fʲ (ker e ∩ ker (h - m))`.
 * `IsSl2Triple.iSup_eigenspace_toEnd_h_eq_top`: `M = ⨁_{k ∈ ℤ} ker (h - k)`.
 
 ## References
@@ -619,17 +620,14 @@ theorem isNilpotent_toEnd_e : IsNilpotent (toEnd K L M e) := by
 theorem isNilpotent_toEnd_f : IsNilpotent (toEnd K L M f) :=
   t.symm.isNilpotent_toEnd_e
 
-/-- In a finite-dimensional module over a field of characteristic zero, `h` acts diagonalizably
-with integer eigenvalues.
+/-- In a finite-dimensional module over a field of characteristic zero, `M` is spanned by the
+`f`-strings through primitive vectors: `M = ∑_{m ∈ ℕ} ∑ⱼ fʲ (ker e ∩ ker (h - m))`.
 
-This is a standard consequence of Weyl's theorem and the classification of irreducible
-`𝔰𝔩₂`-modules ([Hum] §7.2); we give a direct argument instead. By nilpotency of `e` and `f`
-(`isNilpotent_toEnd_e`), the Casimir operator `Ω` satisfies `∏_{m ≤ N} (Ω - m(m + 2))ⁿ = 0`
-(`aeval_casimir_pow_apply_eq_zero`), so `M` is the sum of the generalized eigenspaces of `Ω`.
-Each of these lies in the sum of `f`-strings through primitive vectors of some weight `m ∈ ℕ`
-(`mem_primitiveSpan`), on which `h` acts diagonally with eigenvalues `m - 2j`. -/
-theorem iSup_eigenspace_toEnd_h_eq_top :
-    ⨆ k : ℤ, (toEnd K L M h).eigenspace (k : K) = ⊤ := by
+This is the string decomposition of [Hum] §7.2, without the irreducible decomposition. By
+nilpotency of `e` and `f` (`isNilpotent_toEnd_e`), the Casimir operator `Ω` satisfies
+`∏_{m ≤ N} (Ω - m(m + 2))ⁿ = 0` (`aeval_casimir_pow_apply_eq_zero`), so `M` is the sum of the
+generalized eigenspaces of `Ω`, and each lies in some `primitiveSpan m` (`mem_primitiveSpan`). -/
+theorem iSup_primitiveSpan_eq_top : ⨆ m : ℕ, primitiveSpan K M h e f (m : K) = ⊤ := by
   obtain ⟨n, hn⟩ := t.isNilpotent_toEnd_e (K := K) (M := M)
   obtain ⟨N, hN'⟩ := t.symm.isNilpotent_toEnd_e (K := K) (M := M)
   have hN : toEnd K L M f ^ (N + 1) = 0 := by rw [pow_succ, hN', zero_mul]
@@ -653,10 +651,22 @@ theorem iSup_eigenspace_toEnd_h_eq_top :
   have hv : v ∈ LinearMap.ker (aeval (casimir K M h e f)
       (∏ m ∈ Finset.range (N + 1), (X - C (c m)) ^ n)) := by
     rw [hQ, LinearMap.ker_zero]; trivial
-  refine (iSup₂_le fun m _ ↦ ?_ : _ ≤ ⨆ k : ℤ, (toEnd K L M h).eigenspace (k : K))
+  refine (iSup₂_le fun m _ ↦ ?_ : _ ≤ ⨆ m : ℕ, primitiveSpan K M h e f (m : K))
     (Module.End.ker_aeval_prod_le_iSup _ _ _ hcop hv)
   intro x hx
-  exact t.primitiveSpan_le_iSup_eigenspace m
+  exact Submodule.mem_iSup_of_mem m
     (t.mem_primitiveSpan hN m n n (by rw [hn, LinearMap.zero_apply]) hx)
+
+/-- In a finite-dimensional module over a field of characteristic zero, `h` acts diagonalizably
+with integer eigenvalues.
+
+This is a standard consequence of Weyl's theorem and the classification of irreducible
+`𝔰𝔩₂`-modules ([Hum] §7.2); we give a direct argument instead: `M` is spanned by `f`-strings
+through primitive vectors of weights `m ∈ ℕ` (`iSup_primitiveSpan_eq_top`), on which `h` acts
+diagonally with eigenvalues `m - 2j`. -/
+theorem iSup_eigenspace_toEnd_h_eq_top :
+    ⨆ k : ℤ, (toEnd K L M h).eigenspace (k : K) = ⊤ := by
+  rw [eq_top_iff, ← t.iSup_primitiveSpan_eq_top]
+  exact iSup_le fun m ↦ t.primitiveSpan_le_iSup_eigenspace m
 
 end IsSl2Triple
